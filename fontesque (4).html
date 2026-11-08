@@ -264,6 +264,44 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:cente
 .st-run{background:rgba(245,158,11,.18);color:var(--wn);border:1px solid var(--wn)}
 .st-done{background:rgba(21,128,61,.2);color:#4ade80;border:1px solid var(--ok)}
 .st-rest{background:var(--pl);color:var(--p)}
+/* Session: independent native checkboxes with 44 px targets and a circular face. */
+.set-check{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;margin:0;vertical-align:middle;cursor:pointer}
+.set-check input[type=checkbox]{position:absolute;inset:0;width:44px;height:44px;min-height:44px;margin:0;padding:0;opacity:0;cursor:pointer;z-index:1}
+.set-circle{display:flex;align-items:center;justify-content:center;width:28px;height:28px;box-sizing:border-box;border:2px solid var(--m);border-radius:50%;background:transparent;color:#fff}
+.set-circle .ic{width:18px;height:18px;stroke-width:3;opacity:0}
+.set-check input:checked+.set-circle{background:var(--p);border-color:var(--p)}
+.set-check input:checked+.set-circle .ic{opacity:1}
+.set-check input:focus-visible+.set-circle{outline:2px solid var(--p);outline-offset:4px}
+.run-ex-heading{margin:0!important;min-width:0;flex:1}
+.run-ex-name{display:flex;align-items:center;gap:6px;min-height:44px;width:100%;padding:2px 0;border:0;background:none;color:var(--t);font-size:17px;font-weight:700;text-align:left;cursor:pointer;border-radius:8px}
+.run-ex-name>span:first-child{min-width:0;overflow-wrap:anywhere}
+.run-ex-chevron{display:flex;color:var(--p);flex:none}
+.run-ex-name:hover{color:var(--p)}
+.run-ex-name:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+@media(max-width:420px){.free-bar{flex-wrap:wrap}.free-r{margin-left:auto}}
+.exercise-sheet{box-sizing:border-box;width:min(640px,calc(100% - 24px));max-width:640px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--b);border-radius:20px;background:var(--bg);color:var(--t);overflow-y:auto;overscroll-behavior:contain}
+.exercise-sheet::backdrop{background:rgba(0,0,0,.75)}
+.exercise-sheet-header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--b)}
+.exercise-sheet-header h2{margin:0;font-size:20px;overflow-wrap:anywhere;min-width:0}
+.exercise-sheet-header .btn{flex:none;min-width:44px;min-height:44px}
+.exercise-sheet-header .ic{width:18px;height:18px}
+.exercise-sheet-body{padding:14px}
+.exercise-sheet .exd-tabs{position:static}
+.exercise-sheet .exd-tab{min-height:44px}
+.exercise-media{min-width:0}
+.exercise-media-empty{text-align:center;padding:12px 0}
+.exercise-media-empty>.ic{color:var(--p);width:30px;height:30px}
+.exercise-media-empty p{color:var(--m);font-size:14px}
+.exercise-player{width:100%;aspect-ratio:16/9;background:#111;border-radius:12px;overflow:hidden}
+.exercise-player iframe{display:block;width:100%;height:100%;border:0}
+.exercise-media .btn{min-height:44px;text-decoration:none;font-size:13px}
+.exercise-video-form{margin-top:14px;padding-top:8px;border-top:1px solid var(--b)}
+.exercise-video-form[hidden]{display:none}
+.exercise-video-form input{min-height:44px;font-size:16px}
+.video-error{color:#f87171;font-size:13px;line-height:1.4}
+.video-error:empty{display:none}
+@media(max-width:360px){.exercise-sheet-body{padding:10px}.exercise-sheet-header{padding:10px}.exercise-sheet-header h2{font-size:17px}.exercise-sheet-header .btn{padding:8px}}
+@media(forced-colors:active){.set-circle{border-color:ButtonText}.set-check input:checked+.set-circle{background:Highlight;color:HighlightText;border-color:Highlight}}
 </style></head><body><div id="t"></div><main id="app"></main><div id="rest" hidden></div><nav id="n"></nav><script>
 const K2="fontesque-v2",K3="fontesque-v3",D=()=>new Date().toISOString().slice(0,10),$=s=>document.querySelector(s),id=()=>Math.random().toString(36).slice(2,9),
 esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),fd=d=>d.slice(8)+"/"+d.slice(5,7),
@@ -293,7 +331,7 @@ LO="Cercles de hanche|Fléchisseurs de hanche|Glute bridge|Routine chevilles|Squ
 TC="00:30 01:09 01:44 02:14 02:26 02:58 03:17 03:50 04:18 04:47 05:35 06:45".split(" "),EV=["","Satisfait","Moyen","Déçu"],
 L=(n,a)=>({n,steps:a.map(x=>({id:id(),n:x[0],obj:x[1]||"",st:0,date:"",note:"",pa:""}))}),
 RM=()=>{const r={id:id(),n:"Muscle-up",lanes:[L("Muscle-up",[["Muscle-up anneaux"],["Muscle-up"],["Muscle-up lesté"],["MU lesté 25 % PDC","25 % PDC"]]),L("Progressions du MU",[["Traction pour le MU"],["MU élastique"]]),L("Traction",[["0 rep","0 reps"],["10 reps","10 reps"],["20 reps","20 reps"]]),L("Traction lestée",[["25 % PDC","25 % PDC"],["50 % PDC","50 % PDC"],["100 % PDC","100 % PDC"]]),L("Accessoires",[["Baby muscle-up"],["MU élastique lesté"]])]};r.lanes[1].steps[0].pa=r.lanes[0].steps[0].id;return r},
-init=()=>({th:"dark",cyc:"A",rest:90,rmax:30,lib:[...CAT],cust:[],rec:[],exm:{},wum:{},tpl:{A:{Upper:LIB.slice(0,6),Lower:LIB.slice(6,12)},B:{Upper:[],Lower:[]}},pr:{},prh:[],sess:[],wu:{Upper:UP.map(n=>({n,m:"",tc:"",du:"",d:0})),Lower:LO.map((n,i)=>({n,m:"",tc:TC[i],du:"",d:0}))},wl:[],bw:[],mf:[],bm:[],lk:[],tg:{},cur:null,P:[],ap:null,roads:[RM()]});
+init=()=>({th:"dark",cyc:"A",rest:90,rmax:30,lib:[...CAT],cust:[],rec:[],exm:{},exerciseVideos:{},wum:{},tpl:{A:{Upper:LIB.slice(0,6),Lower:LIB.slice(6,12)},B:{Upper:[],Lower:[]}},pr:{},prh:[],sess:[],wu:{Upper:UP.map(n=>({n,m:"",tc:"",du:"",d:0})),Lower:LO.map((n,i)=>({n,m:"",tc:TC[i],du:"",d:0}))},wl:[],bw:[],mf:[],bm:[],lk:[],tg:{},cur:null,P:[],ap:null,roads:[RM()]});
 
 /* Migration non destructive des séries d'exercices (sets: [{min, max, rpe}]) */
 function parseRepRange(rStr){
@@ -434,9 +472,9 @@ const pEx=[];(b.P||[]).forEach(p=>{
   if(b.pfd.wks)Object.values(b.pfd.wks).forEach(ds=>(ds||[]).forEach(d=>(d.ex||[]).forEach(e=>e&&e.n&&pEx.push(e.n))));
 }
 const prevLib=[...(o&&o.lib||[]),...b.cx.A,...b.cx.B,...pEx];b.cust=[...new Set([...(b.cust||[]),...prevLib.filter(n=>n&&!CAT.includes(n))])];
-b.lib=[...new Set([...CAT,...b.lib,...b.cust,...b.cx.A,...b.cx.B,...pEx])];if(!Array.isArray(b.rec))b.rec=[];if(!b.exm)b.exm={};if(!b.wum||typeof b.wum!=="object")b.wum={};if(!Array.isArray(b.wl))b.wl=[];if(o&&!o.roads)b.roads=[RM()];b.v=3;return b}
+b.lib=[...new Set([...CAT,...b.lib,...b.cust,...b.cx.A,...b.cx.B,...pEx])];if(!Array.isArray(b.rec))b.rec=[];if(!b.exm)b.exm={};if(!b.wum||typeof b.wum!=="object")b.wum={};if(!Array.isArray(b.wl))b.wl=[];if(o&&!o.roads)b.roads=[RM()];b.exerciseVideos=cleanExerciseVideos(b.exerciseVideos);b.v=3;return b}
 let S;try{const a=localStorage.getItem(K3),b=localStorage.getItem(K2)||localStorage.getItem("fontesque-v1");if(!a&&b)localStorage.setItem("fontesque-premig-v3",b);S=mig(JSON.parse(a||b||"null"))}catch(e){S=mig(null)}
-const save=()=>{try{localStorage.setItem(K3,JSON.stringify(S))}catch(e){toast("Sauvegarde impossible")}},toast=m=>{const e=$("#t");e.textContent=m;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2000)};
+const save=()=>{try{localStorage.setItem(K3,JSON.stringify(S));return true}catch(e){toast("Sauvegarde impossible");return false}},toast=m=>{const e=$("#t");e.textContent=m;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2000)};
 let tab=S.ui&&S.ui.tab||"sess",view=S.ui&&S.ui.view||null,pf=S.pfd||null,po=S.ui&&S.ui.po||null,poTab=S.ui&&S.ui.poTab||"Overview",poWkOpen=S.ui&&S.ui.poWkOpen||{},poDayOpen=S.ui&&S.ui.poDayOpen||{},poMusModal=0,pview=S.ui&&S.ui.pview||null,exFrom=null,edPn=0,edDn=-1,curWk=S.ui&&S.ui.curWk!=null?Math.max(1,+S.ui.curWk||1):1,dupFrom=1,dupTo=[],dupConfirmModal=0,dupBack="pf",exDay=S.ui&&S.ui.exDay!=null?S.ui.exDay:-1,swapIdx=S.ui&&S.ui.swapIdx!=null?S.ui.swapIdx:-1,restExIdx=-1,dayMusModal=0,ctxExIdx=-1,instExIdx=-1,instDraft="",reordModal=0,ssModal=0,ssTargetGid="",ssSel=[],exDetDay=S.ui&&S.ui.exDetDay!=null?S.ui.exDetDay:-1,exDetIdx=S.ui&&S.ui.exDetIdx!=null?S.ui.exDetIdx:-1,exDetName=S.ui&&S.ui.exDetName||"",exDetTab=S.ui&&S.ui.exDetTab||"History",exDetBack=S.ui&&S.ui.exDetBack||"pday",wuDetWt=S.ui&&S.ui.wuDetWt||"Upper",wuDetIdx=S.ui&&S.ui.wuDetIdx!=null?S.ui.wuDetIdx:-1,wuDetName=S.ui&&S.ui.wuDetName||"",wuDetTab=S.ui&&S.ui.wuDetTab||"Guide",wuScrollY=0,wuInstModal=0,wuInstDraft="",wuMetaModal=0,wuDescDraft="",wuObjDraft="",wuMusDraft="",wuAttDraft="",exQ=S.ui&&S.ui.exQ||"",musF=S.ui&&S.ui.musF||"Tous",musOpen=0,eqF=S.ui&&S.ui.eqF||"Tous",eqOpen=0,exLock=0,newExOpen=0,editExOrig=null,nxName="",nxM1="",nxM2=[],nxEq=[],infoEx=null,sub="pr",wt="Upper",ed=0,rid=S.roads[0]&&S.roads[0].id,sel=null,pc="A",px=null,gr="d",gm="n",rest=null,PH=[],pvf="all",cmp=[],activeModal=null,plateWeight=60,plateBar=20,bwRange=S.ui&&S.ui.bwRange||"All",bwSelD=null,bwExp={},bwModal=0,bwEditOrig=null,bwFormD="",bwFormV="",bwDelD=null;
 if(pf){migProgEx(pf);if(curWk>(+pf.wk||1))curWk=1}
 const curDays=()=>pf?getProgWeekDays(pf,curWk):[];
@@ -654,11 +692,11 @@ openNewEx=orig=>{const list=getAllEx(),ex=typeof orig==="number"?list[orig]:orig
 togNxM2=k=>{const inp=$("#nxi");if(inp)nxName=inp.value;if(k===nxM1)return;nxM2=nxM2.includes(k)?nxM2.filter(x=>x!==k):[...nxM2,k];render()},
 setNxM1=k=>{const inp=$("#nxi");if(inp)nxName=inp.value;nxM1=k;nxM2=nxM2.filter(x=>x!==k);render()},
 togNxEq=k=>{const inp=$("#nxi");if(inp)nxName=inp.value;if(!k||k==="Tous")return;nxEq=nxEq.includes(k)?nxEq.filter(x=>x!==k):[...nxEq,k];render()},
-saveNewEx=selAfter=>{const e=$("#nxi"),n=(e?e.value:nxName||"").trim().replace(/\|/g,"-");if(!n)return toast("Entre un nom d’exercice");if(!S.exm)S.exm={};const eqClean=[...new Set((nxEq||[]).map(canonEq).filter(x=>x&&x!=="Tous"))];S.exm[n]={m1:nxM1||"",m2:nxM2.filter(x=>x&&x!==nxM1),eq:eqClean,eqs:eqClean};if(editExOrig&&editExOrig!==n){delete S.exm[editExOrig];S.lib=[...new Set(S.lib.map(x=>x===editExOrig?n:x))];if(Array.isArray(S.cust))S.cust=[...new Set(S.cust.map(x=>x===editExOrig?n:x))];if(Array.isArray(S.rec))S.rec=[...new Set(S.rec.map(x=>x===editExOrig?n:x))];const renInProg=p=>{if(!p)return;(p.days||[]).forEach(d=>(d.ex||[]).forEach(it=>{if(it.n===editExOrig)it.n=n}));if(p.wks)Object.values(p.wks).forEach(ds=>(ds||[]).forEach(d=>(d.ex||[]).forEach(it=>{if(it.n===editExOrig)it.n=n})))};renInProg(pf);(S.P||[]).forEach(renInProg)}if(!S.lib.includes(n))S.lib.push(n);if(!CAT.includes(n)&&!(S.cust||[]).includes(n)){if(!Array.isArray(S.cust))S.cust=[];S.cust.unshift(n)}const wasEdit=!!editExOrig;newExOpen=0;editExOrig=null;if(pf)savePf();else save();if(selAfter)return selectEx(n);toast(wasEdit?"Exercice mis à jour":"Exercice enregistré");render()},
+saveNewEx=selAfter=>{const e=$("#nxi"),n=(e?e.value:nxName||"").trim().replace(/\|/g,"-");if(!n)return toast("Entre un nom d’exercice");if(!S.exm)S.exm={};const eqClean=[...new Set((nxEq||[]).map(canonEq).filter(x=>x&&x!=="Tous"))];S.exm[n]={m1:nxM1||"",m2:nxM2.filter(x=>x&&x!==nxM1),eq:eqClean,eqs:eqClean};if(editExOrig&&editExOrig!==n){renameExerciseVideo(editExOrig,n);delete S.exm[editExOrig];S.lib=[...new Set(S.lib.map(x=>x===editExOrig?n:x))];if(Array.isArray(S.cust))S.cust=[...new Set(S.cust.map(x=>x===editExOrig?n:x))];if(Array.isArray(S.rec))S.rec=[...new Set(S.rec.map(x=>x===editExOrig?n:x))];const renInProg=p=>{if(!p)return;(p.days||[]).forEach(d=>(d.ex||[]).forEach(it=>{if(it.n===editExOrig)it.n=n}));if(p.wks)Object.values(p.wks).forEach(ds=>(ds||[]).forEach(d=>(d.ex||[]).forEach(it=>{if(it.n===editExOrig)it.n=n})))};renInProg(pf);(S.P||[]).forEach(renInProg)}if(!S.lib.includes(n))S.lib.push(n);if(!CAT.includes(n)&&!(S.cust||[]).includes(n)){if(!Array.isArray(S.cust))S.cust=[];S.cust.unshift(n)}const wasEdit=!!editExOrig;newExOpen=0;editExOrig=null;if(pf)savePf();else save();if(selAfter)return selectEx(n);toast(wasEdit?"Exercice mis à jour":"Exercice enregistré");render()},
 showExInfo=i=>{const list=getAllEx(),n=typeof i==="number"?list[i]:i;infoEx=infoEx===n?null:n;const box=$("#ex-results");if(box)box.innerHTML=renderExSections();else render()},
 onExSearch=v=>{exQ=v;syncUi();const box=$("#ex-results");if(box)box.innerHTML=renderExSections()},
 clearExSearch=()=>{exQ="";syncUi();const inp=$("#ex-search");if(inp){inp.value="";inp.focus()}const box=$("#ex-results");if(box)box.innerHTML=renderExSections()},
-exRowHtml=n=>{const all=getAllEx(),idx=all.indexOf(n),m=getExMeta(n),mus=[m.m1,...(m.m2||[])].filter(Boolean).join(" · "),cnt=exUseCnt(n),isC=(S.cust||[]).includes(n),hasUserMeta=Boolean(S.exm&&S.exm[n]);return`<div class="exrow" role="button" tabindex="0" onclick="selectEx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEx(${idx})}"><div class="exmain"><div class="exname">${esc(n)}</div><div class="exsub">${mus?esc(mus):(isC?"Exercice personnalisé · Non classé":"Groupe musculaire à définir")}</div>${m.eqs&&m.eqs.length?`<div class="row wrap" style="gap:4px;margin-top:4px">${m.eqs.map(q=>`<span class="exeq" style="margin-top:0">${esc(q)}</span>`).join("")}</div>`:`<span class="exeq" style="background:var(--bg);color:var(--m);border:1px dashed var(--b)">Matériel à définir</span>`}</div><div class="exr">${cnt>0?`<span class="excnt">${cnt} fois</span>`:""}<div class="row" style="gap:2px">${isC||hasUserMeta||!m.m1||!(m.eqs&&m.eqs.length)?`<button type="button" class="ibtn" onclick="event.stopPropagation();openNewEx(${idx})" aria-label="Classer ou modifier ${esc(n)}" title="Classer / Modifier">${IC.pen}</button>`:""}<button type="button" class="ibtn" onclick="event.stopPropagation();showExInfo(${idx})" aria-label="Informations sur ${esc(n)}" title="Informations">${IC.info}</button></div></div></div>`+(infoEx===n?`<div class="card" style="margin:-2px 0 6px;border-color:var(--p)"><div class="row sp"><b>${esc(n)}</b><button type="button" class="ibtn" onclick="showExInfo(null)" aria-label="Fermer">${IC.close}</button></div><p class="m" style="margin:6px 0">Muscle principal : <b style="color:var(--t)">${esc(m.m1?musLabel(m.m1):"Non renseigné")}</b><br>Muscles secondaires : <b style="color:var(--t)">${m.m2&&m.m2.length?esc(m.m2.map(musLabel).join(", ")):"Aucun"}</b><br>Matériel : <b style="color:var(--t)">${m.eqs&&m.eqs.length?esc(m.eqs.map(eqLabel).join(", ")):"Non renseigné"}</b>${cnt>0?`<br>Utilisations enregistrées : <b style="color:var(--t)">${cnt} séance${cnt>1?"s":""}</b>`:""}</p><div class="row wrap"><button type="button" class="btn g s" style="flex:1" onclick="openNewEx(${idx})">${IC.pen} Modifier / Classer</button><button type="button" class="btn s" style="flex:1" onclick="selectEx(${idx})">Sélectionner</button></div></div>`:"")},
+exRowHtml=n=>{const all=getAllEx(),idx=all.indexOf(n),m=getExMeta(n),mus=[m.m1,...(m.m2||[])].filter(Boolean).join(" · "),cnt=exUseCnt(n),isC=(S.cust||[]).includes(n),hasUserMeta=Boolean(S.exm&&S.exm[n]);return`<div class="exrow" role="button" tabindex="0" onclick="selectEx(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEx(${idx})}"><div class="exmain"><div class="exname">${esc(n)}</div><div class="exsub">${mus?esc(mus):(isC?"Exercice personnalisé · Non classé":"Groupe musculaire à définir")}</div>${m.eqs&&m.eqs.length?`<div class="row wrap" style="gap:4px;margin-top:4px">${m.eqs.map(q=>`<span class="exeq" style="margin-top:0">${esc(q)}</span>`).join("")}</div>`:`<span class="exeq" style="background:var(--bg);color:var(--m);border:1px dashed var(--b)">Matériel à définir</span>`}</div><div class="exr">${cnt>0?`<span class="excnt">${cnt} fois</span>`:""}<div class="row" style="gap:2px">${isC||hasUserMeta||!m.m1||!(m.eqs&&m.eqs.length)?`<button type="button" class="ibtn" onclick="event.stopPropagation();openNewEx(${idx})" aria-label="Classer ou modifier ${esc(n)}" title="Classer / Modifier">${IC.pen}</button>`:""}<button type="button" class="ibtn" onclick="event.stopPropagation();showExInfo(${idx})" aria-label="Informations sur ${esc(n)}" title="Informations">${IC.info}</button></div></div></div>`+(infoEx===n?`<div class="card" style="margin:-2px 0 6px;border-color:var(--p)"><div class="row sp"><b>${esc(n)}</b><button type="button" class="ibtn" onclick="showExInfo(null)" aria-label="Fermer">${IC.close}</button></div><p class="m" style="margin:6px 0">Muscle principal : <b style="color:var(--t)">${esc(m.m1?musLabel(m.m1):"Non renseigné")}</b><br>Muscles secondaires : <b style="color:var(--t)">${m.m2&&m.m2.length?esc(m.m2.map(musLabel).join(", ")):"Aucun"}</b><br>Matériel : <b style="color:var(--t)">${m.eqs&&m.eqs.length?esc(m.eqs.map(eqLabel).join(", ")):"Non renseigné"}</b>${cnt>0?`<br>Utilisations enregistrées : <b style="color:var(--t)">${cnt} séance${cnt>1?"s":""}</b>`:""}</p><button type="button" class="btn g w" style="margin-bottom:8px" onclick="openLibraryExercise(${idx},this)">Ouvrir la fiche ${IC.chv}</button><div class="row wrap"><button type="button" class="btn g s" style="flex:1" onclick="openNewEx(${idx})">${IC.pen} Modifier / Classer</button><button type="button" class="btn s" style="flex:1" onclick="selectEx(${idx})">Sélectionner</button></div></div>`:"")},
 renderExSections=()=>{const q=norm(exQ),hasF=Boolean(q||musF!=="Tous"||eqF!=="Tous"),match=n=>(!q||norm(n).includes(q))&&exMatchesMus(n,musF)&&exMatchesEq(n,eqF),rec=getRecEx().filter(match),cust=(S.cust||[]).filter(match),all=getAllEx().filter(match);if(hasF&&!all.length&&!rec.length&&!cust.length){const parts=[];if(q)parts.push(`la recherche « ${esc(exQ)} »`);if(musF!=="Tous")parts.push(`le muscle « ${esc(musLabel(musF))} »`);if(eqF!=="Tous")parts.push(`le matériel « ${esc(eqLabel(eqF))} »`);return`<div class="card" style="text-align:center;margin-top:16px"><p class="m" style="margin:0 0 10px">Aucun exercice ne correspond pour ${parts.join(" + ")}.</p><div class="row wrap" style="justify-content:center">${q?`<button type="button" class="btn g s" onclick="clearExSearch()">Effacer la recherche</button>`:""}${musF!=="Tous"?`<button type="button" class="btn g s" onclick="setMusFilter('Tous')">Réinitialiser le filtre musculaire</button>`:""}${eqF!=="Tous"?`<button type="button" class="btn g s" onclick="setEqFilter('Tous')">Réinitialiser le filtre matériel</button>`:""}<button type="button" class="btn s" onclick="openNewEx()">+ Créer un exercice</button></div></div>`}return`<div class="sec-h"><span>Exercices récents</span><span class="m">${rec.length}</span></div>`+(rec.length?`<div class="exlist">${rec.map(exRowHtml).join("")}</div>`:`<div class="card m">${hasF?"Aucun exercice récent pour ces critères.":"Aucun exercice récent pour le moment."}</div>`)+`<div class="sec-h"><span>Exercices personnalisés</span><span class="m">${cust.length}</span></div>`+(cust.length?`<div class="exlist">${cust.map(exRowHtml).join("")}</div>`:`<div class="card m">${hasF?"Aucun exercice personnalisé pour ces critères.":"Aucun exercice personnalisé enregistré. Utilise « + Créer » en haut à droite."}</div>`)+`<div class="sec-h"><span>Bibliothèque générale</span><span class="m">${all.length}</span></div>`+(all.length?`<div class="exlist">${all.map(exRowHtml).join("")}</div>`:`<div class="card m">Aucun exercice trouvé dans la bibliothèque.</div>`)},
 exlibV=()=>{const isRun=exFrom==="run"||(!pf&&S.cur),isSwap=exFrom==="swap",ds=curDays(),d=!isRun&&pf?ds[exDay]:null,swapEx=isSwap&&d&&d.ex&&d.ex[swapIdx]?d.ex[swapIdx]:null,fOn=musOpen||musF!=="Tous",eOn=eqOpen||eqF!=="Tous";return`<div class="exhdr"><button type="button" class="btn g s" onclick="closeExLib()" aria-label="Fermer">${IC.close}</button><h1>${isSwap?"Remplacer l’exercice":"Exercices"}</h1><button type="button" class="btn g s" onclick="openNewEx()" title="Créer un nouvel exercice">+ Créer</button></div><p class="m" style="margin:-6px 0 10px;text-align:center">${isSwap?`Remplacer : <b style="color:var(--t)">${esc(swapEx?swapEx.n:"Exercice")}</b>`:`Ajout dans : <b style="color:var(--t)">${esc(isRun?"Séance libre en cours":(d?(d.n||("Jour "+(exDay+1))):"Programme"))}</b>`}</p>`+(newExOpen?`<div class="card" style="border-color:var(--p);margin-bottom:12px"><div class="row sp"><h2 style="margin:0">${editExOrig?"Modifier l’exercice":"Nouvel exercice personnalisé"}</h2><button type="button" class="ibtn" onclick="newExOpen=0;editExOrig=null;render()" aria-label="Fermer">${IC.close}</button></div><label>Nom de l’exercice<input id="nxi" class="w" value="${esc(nxName)}" placeholder="Ex. Développé couché haltères" oninput="nxName=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();saveNewEx(0)}"></label><label>Groupe musculaire principal<select class="w" onchange="setNxM1(this.value)"><option value="">Non renseigné</option>${MUS_LIST.map(([k,l])=>`<option value="${esc(k)}" ${nxM1===k?"selected":""}>${esc(l)}</option>`).join("")}</select></label><label>Groupes musculaires secondaires (facultatif)</label><div class="mchips">${MUS_LIST.map(([k,l])=>{const dis=k===nxM1,on=nxM2.includes(k);return`<button type="button" class="mchip ${on?"on":""}" ${dis?"disabled style='opacity:.4;cursor:not-allowed'":""} onclick="togNxM2('${esc(k)}')"><span>${on?"✓ ":"+ "}${esc(l)}</span></button>`}).join("")}</div><label style="margin-top:8px">Matériel (un ou plusieurs)</label><div class="mchips">${EQ_LIST.map(([k,l])=>{const on=nxEq.includes(k);return`<button type="button" class="mchip ${on?"on":""}" onclick="togNxEq('${esc(k)}')"><span>${on?"✓ ":"+ "}${esc(l)}</span></button>`}).join("")}</div><div class="row wrap" style="margin-top:10px"><button type="button" class="btn g s" style="flex:1" onclick="saveNewEx(0)">${editExOrig?"Enregistrer":"Ajouter à la bibliothèque"}</button><button type="button" class="btn s" style="flex:1" onclick="saveNewEx(1)">${editExOrig?"Enregistrer et sélectionner":"Créer et sélectionner"}</button></div></div>`:"")+`<div class="sbar"><span style="color:var(--m);display:flex">${IC.search}</span><input id="ex-search" type="search" placeholder="Rechercher un exercice" value="${esc(exQ)}" oninput="onExSearch(this.value)" autocomplete="off"></div><div class="frow"><button type="button" class="fbtn ${fOn?"on":""}" onclick="toggleMusFilter()" aria-expanded="${musOpen?'true':'false'}"><span>${esc(musLabel(musF))}</span>${musOpen?IC.up:IC.down}</button><button type="button" class="fbtn ${eOn?"on":""}" onclick="toggleEqFilter()" aria-expanded="${eqOpen?'true':'false'}"><span>${esc(eqLabel(eqF))}</span>${eqOpen?IC.up:IC.down}</button></div>`+(musOpen?`<div class="mpanel"><div class="mgrid">${MUS_GRID.map(([k,l])=>`<button type="button" class="mbtn ${musF===k?"on":""}" onclick="setMusFilter('${esc(k)}')">${k==="Tous"?IC.mod:k==="Autres"?IC.dots:""}<span>${esc(l)}</span></button>`).join("")}</div></div>`:"")+(eqOpen?`<div class="mpanel"><div class="mgrid">${EQ_GRID.map(([k,l])=>`<button type="button" class="mbtn ${eqF===k?"on":""}" onclick="setEqFilter('${esc(k)}')">${k==="Tous"?IC.mod:k==="Autres"?IC.dots:""}<span>${esc(l)}</span></button>`).join("")}</div></div>`:"")+`<div id="ex-results">${renderExSections()}</div>`},
 
@@ -809,15 +847,12 @@ exdetV=()=>{
   const ds=curDays(),progEx=pf&&ds[exDetDay]&&ds[exDetDay].ex?ds[exDetDay].ex[exDetIdx]:null;
   const exName=progEx?progEx.n:exDetName;
   if(!exName){view="pday";return pdayV()}
-  const g=EX_GUIDE[exName]||{},m=getExMeta(exName);
   return`<div class="exd-top">
     <button type="button" class="btn g s" onclick="closeDemoHistoryView()" aria-label="Fermer">${IC.close}</button>
     <h1>${esc(exName)}</h1>
     <span style="width:36px"></span>
   </div>
-  <div class="exd-demo">
-    ${g.svg?`${g.svg}<div class="exd-demo-lbl">Demo · ${esc(m.m1?musLabel(m.m1):exName)}</div>`:`<div style="color:var(--p);margin-bottom:6px">${IC.db}</div><div style="font-weight:700;font-size:15px;color:var(--t)">Demo</div><div class="m" style="margin-top:2px">Aucune démonstration visuelle disponible pour cet exercice</div>`}
-  </div>
+  ${exerciseMediaHtml(exName)}
   <div class="exd-tabs" role="tablist">
     ${["Guide","History","Record"].map(t=>`<button type="button" role="tab" aria-selected="${exDetTab===t?'true':'false'}" class="exd-tab ${exDetTab===t?"on":""}" onclick="setExDetTab('${t}')">${t}</button>`).join("")}
   </div>
@@ -1787,11 +1822,11 @@ const durSec=Math.round((Date.now()-c.t0)/1000);
 const hasEx=c.ex&&c.ex.length>0;
 return`<div class="row sp" style="margin-bottom:8px"><button type="button" class="btn g s" onclick="go('sess')">${IC.back} Quitter</button><h1 style="margin:0;font-size:20px;text-align:center;flex:1">${esc(c.day||c.type||"Séance libre")}</h1><button type="button" class="ibtn" onclick="ab()" aria-label="Abandonner" title="Abandonner la séance">${IC.close}</button></div>`+
 `<div class="free-bar"><div class="free-tools"><button type="button" class="tool-btn" onclick="openModal('timer')">${IC.timer}<span>Timer</span></button><button type="button" class="tool-btn" onclick="openModal('plate')">${IC.calc}<span>Plate</span></button><button type="button" class="tool-btn" onclick="openModal('muscle')">${IC.muscle}<span>Muscle</span></button></div><div class="free-r"><div id="el" class="free-time">${fm(durSec)}</div><button type="button" class="btn-finish" onclick="fin()">Terminer</button></div></div>`+
-(hasEx?c.ex.map((e,i)=>`<div class="card"><div class="row sp"><h2 style="margin:0">${esc(e.n)}</h2><button type="button" class="ibtn" onclick="rx(${i})" aria-label="Supprimer">${IC.close}</button></div><div class="m" style="margin:4px 0 8px">${esc(e.t||"")}</div><table>${e.s.map((s,j)=>`<tr><td>${j+1}</td><td><input type="number" inputmode="decimal" placeholder="reps" value="${esc(s.r)}" onchange="us(${i},${j},'r',this.value)"></td><td><input type="number" inputmode="decimal" step=".25" placeholder="kg" value="${esc(s.w)}" onchange="us(${i},${j},'w',this.value)"></td><td><input type="checkbox" class="ck" aria-label="Valider la série" ${s.ok?"checked":""} onchange="ck(${i},${j},this.checked)"></td></tr>`).join("")}</table><button type="button" class="btn g s" style="margin-top:8px" onclick="ad(${i})">+ Série</button></div>`).join(""):"")+
+(hasEx?c.ex.map((e,i)=>`<div class="card"><div class="row sp"><h2 class="run-ex-heading"><button type="button" id="run-ex-name-${i}" class="run-ex-name" onclick="openRunExercise(${i},this)"><span>${esc(e.n)}</span><span class="run-ex-chevron" aria-hidden="true">${IC.chv}</span></button></h2><button type="button" class="ibtn" onclick="rx(${i})" aria-label="Supprimer">${IC.close}</button></div><div class="m" style="margin:4px 0 8px">${esc(e.t||"")}</div><table>${e.s.map((s,j)=>`<tr><td>${j+1}</td><td><input type="number" inputmode="decimal" placeholder="reps" aria-label="Répétitions, série ${j+1} de ${esc(e.n)}" value="${esc(s.r)}" oninput="us(${i},${j},'r',this.value)"></td><td><input type="number" inputmode="decimal" step=".25" placeholder="kg" aria-label="Charge en kg, série ${j+1} de ${esc(e.n)}" value="${esc(s.w)}" oninput="us(${i},${j},'w',this.value)"></td><td><label class="set-check"><input type="checkbox" aria-label="Valider la série ${j+1} de ${esc(e.n)}" ${s.ok?"checked":""} onchange="ck(${i},${j},this.checked)"><span class="set-circle" aria-hidden="true">${IC.check}</span></label></td></tr>`).join("")}</table><button type="button" class="btn g s" style="margin-top:8px" onclick="ad(${i})">+ Série</button></div>`).join(""):"")+
 `<button type="button" class="btn-add-free" onclick="openExLib(0,'run')">${IC.plus} Ajouter des exercices</button>`+
 modalHtml()};
 
-const us=(i,j,k,v)=>{S.cur.ex[i].s[j][k]=v;save()},ck=(i,j,v)=>{const e=S.cur.ex[i];e.s[j].ok=v?1:0;save();if(v)rest={end:Date.now()+(e.rs!=null?e.rs:S.rest)*1e3};render()},
+const us=(i,j,k,v)=>{S.cur.ex[i].s[j][k]=v;save()},ck=(i,j,v)=>{const e=S.cur.ex[i];e.s[j].ok=v?1:0;save();if(v)rest={end:Date.now()+(e.rs!=null?e.rs:S.rest)*1e3}},
 ad=i=>{const s=S.cur.ex[i].s,l=s[s.length-1]||{r:"",w:""};s.push({r:l.r,w:l.w,ok:0});save();render()},rx=i=>{S.cur.ex.splice(i,1);save();render()},
 ax=()=>{S.cur.ex.push({n:$("#ax").value,t:"",s:[{r:"",w:"",ok:0}]});save();render()},ab=()=>{if(confirm("Abandonner la séance en cours ?")){S.cur=null;rest=null;save();go("sess")}};
 function fin(){const c=S.cur,sets=[];c.ex.forEach(e=>e.s.forEach(s=>{if(s.ok&&+s.r>0&&s.w!==""&&+s.w>=0)sets.push({ex:e.n,r:+s.r,w:+s.w})}));if(!sets.length&&!confirm("Aucune série validée. Terminer quand même ?"))return;
@@ -2008,12 +2043,7 @@ wudetDemoHtml=(exName,item,meta)=>{
   if(meta&&meta.svg){
     return`<div class="exd-demo">${meta.svg}<div class="exd-demo-lbl">Demo · ${esc(exName)}</div></div>`;
   }
-  return`<div class="exd-demo">
-    <div style="color:var(--p);margin-bottom:6px">${IC.demo}</div>
-    <div style="font-weight:700;font-size:15px;color:var(--t)">Demo</div>
-    <div class="m" style="margin-top:3px">Démonstration non disponible</div>
-    ${item&&item.tc?`<div class="chip" style="margin-top:8px">▶ Repère vidéo : ${esc(item.tc)}</div>`:""}
-  </div>`;
+  return exerciseMediaHtml(exName)+(item&&item.tc?`<p class="m">Repère vidéo : ${esc(item.tc)}</p>`:"");
 },
 wudetGuideHtml=(exName,item,meta)=>{
   const routines=[];
@@ -2228,5 +2258,149 @@ return h+`<div class="card"><h2>Données et affichage</h2><div class="row wrap">
 const sp=(r,v)=>{const k=key(r),o=S.pr[k];if(o)S.prh.push({c:pc,ex:px,r,w:o.w,d:o.d,to:D()});if(v===""||isNaN(+v))delete S.pr[k];else S.pr[k]={w:+v,ev:o?o.ev:"",d:D()};save();render()},se=(r,v)=>{S.pr[key(r)].ev=v;save();render()},
 cx=()=>{const n=(prompt("Nouvel exercice pour le cycle "+pc)||"").trim().replace(/\|/g,"-");if(!n)return;if(!S.cx[pc].includes(n))S.cx[pc].push(n);if(!S.lib.includes(n))S.lib.push(n);if(!CAT.includes(n)&&!(S.cust||[]).includes(n))S.cust.unshift(n);px=n;save();render()},
 im=()=>{try{const o=JSON.parse($("#js").value);if(!confirm("Remplacer les données actuelles par cet import ?"))return;S=mig(o);save();render();toast("Import réussi")}catch(e){toast("JSON illisible")}};
+/* Shared exercise media. Exercise names are the existing library identifiers.
+   Store only validated YouTube IDs, never user-supplied markup or embed URLs. */
+function cleanExerciseVideos(value){
+  const out=Object.create(null);
+  if(value&&typeof value==="object"&&!Array.isArray(value)){
+    Object.entries(value).forEach(([name,video])=>{
+      if(typeof video==="string"&&/^[A-Za-z0-9_-]{11}$/.test(video))out[name]=video;
+    });
+  }
+  return out;
+}
+function parseYouTubeId(text){
+  let value=String(text||"").trim();
+  if(/^(?:(?:www|m|music)\.)?(?:youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(value))value="https://"+value;
+  try{
+    const url=new URL(value),host=url.hostname.toLowerCase(),parts=url.pathname.split("/").filter(Boolean);
+    if(!["https:","http:"].includes(url.protocol)||url.username||url.password||url.port)return null;
+    let video=null;
+    if(["youtu.be","www.youtu.be"].includes(host)&&parts.length===1)video=parts[0];
+    else if(["youtube.com","www.youtube.com","m.youtube.com","music.youtube.com"].includes(host)){
+      if(parts.length===1&&parts[0]==="watch")video=url.searchParams.get("v");
+      else if(parts.length===2&&["shorts","embed","live"].includes(parts[0]))video=parts[1];
+    }else if(["youtube-nocookie.com","www.youtube-nocookie.com"].includes(host)&&parts.length===2&&parts[0]==="embed")video=parts[1];
+    return video&&/^[A-Za-z0-9_-]{11}$/.test(video)?video:null;
+  }catch(e){return null}
+}
+function renameExerciseVideo(from,to){
+  if(!from||from===to||!S.exerciseVideos[from])return;
+  // Keep the previous name usable by already recorded sessions.
+  if(!S.exerciseVideos[to])S.exerciseVideos[to]=S.exerciseVideos[from];
+}
+let exerciseMediaSequence=0;
+function exerciseMediaHtml(exName){
+  const guide=EX_GUIDE[exName]||{},meta=getExMeta(exName);
+  if(guide.svg)return`<div class="exd-demo">${guide.svg}<div class="exd-demo-lbl">Demo · ${esc(meta.m1?musLabel(meta.m1):exName)}</div></div>`;
+  const candidate=S.exerciseVideos&&S.exerciseVideos[exName];
+  const video=typeof candidate==="string"&&/^[A-Za-z0-9_-]{11}$/.test(candidate)?candidate:null;
+  const url=video?`https://www.youtube.com/watch?v=${video}`:"",errorId="yt-error-"+(++exerciseMediaSequence);
+  return`<section class="exercise-media card" data-exercise="${esc(exName)}" aria-label="Démonstration de ${esc(exName)}">
+    ${video?`<div class="exercise-player"><iframe src="https://www.youtube-nocookie.com/embed/${video}?autoplay=0&amp;playsinline=1&amp;rel=0" title="Vidéo de ${esc(exName)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p class="m">Si la vidéo est indisponible ou le lecteur bloqué, utilisez « Voir sur YouTube ».</p>
+      <div class="row wrap media-actions"><a class="btn g" href="${url}" target="_blank" rel="noopener noreferrer">Voir sur YouTube</a><button type="button" class="btn g" data-edit-video onclick="editExerciseVideo(this)">Modifier le lien</button><button type="button" class="btn g" onclick="deleteExerciseVideo(this)">Supprimer le lien</button></div>`
+      :`<div class="exercise-media-empty">${IC.demo}<p>Aucun schéma disponible pour cet exercice.</p><button type="button" class="btn g" data-edit-video onclick="editExerciseVideo(this)">Ajouter un lien YouTube</button></div>`}
+    <p class="video-error" data-media-error role="alert"></p>
+    <form class="exercise-video-form" hidden onsubmit="saveExerciseVideo(event,this)" novalidate>
+      <label>Lien YouTube<input name="youtube" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" class="w" value="${url}" placeholder="https://www.youtube.com/watch?v=…" aria-describedby="${errorId}"></label>
+      <p class="video-error" id="${errorId}" role="alert"></p>
+      <div class="row wrap"><button type="submit" class="btn">Enregistrer</button><button type="button" class="btn g" onclick="cancelExerciseVideo(this)">Annuler</button></div>
+    </form>
+  </section>`;
+}
+function editExerciseVideo(button){
+  const media=button.closest(".exercise-media"),form=media.querySelector("form");
+  media.querySelector("[data-media-error]").textContent="";
+  form.querySelector(".video-error").textContent="";
+  form.elements.youtube.removeAttribute("aria-invalid");
+  form.hidden=false;form.elements.youtube.focus();
+}
+function cancelExerciseVideo(button){
+  const media=button.closest(".exercise-media");
+  media.querySelector("form").hidden=true;media.querySelector("[data-edit-video]").focus({preventScroll:true});
+}
+function refreshExerciseMedia(media){
+  const holder=document.createElement("div");holder.innerHTML=exerciseMediaHtml(media.dataset.exercise);
+  const next=holder.firstElementChild;
+  // Removing the old iframe terminates its playback, including blocked players.
+  media.replaceWith(next);next.querySelector("[data-edit-video]")?.focus({preventScroll:true});
+}
+function saveExerciseVideo(event,form){
+  event.preventDefault();const input=form.elements.youtube,video=parseYouTubeId(input.value);
+  if(!video){
+    input.setAttribute("aria-invalid","true");
+    form.querySelector(".video-error").textContent="Lien YouTube invalide. Utilisez un lien watch, youtu.be ou shorts contenant un identifiant vidéo valide.";
+    input.focus();return;
+  }
+  const media=form.closest(".exercise-media"),name=media.dataset.exercise,previous=S.exerciseVideos[name];
+  S.exerciseVideos[name]=video;
+  if(!save()){
+    if(previous===undefined)delete S.exerciseVideos[name];else S.exerciseVideos[name]=previous;
+    form.querySelector(".video-error").textContent="Le lien n’a pas pu être enregistré sur cet appareil. Réessayez avant de fermer la fiche.";
+    return;
+  }
+  refreshExerciseMedia(media);toast("Lien YouTube enregistré");
+}
+function deleteExerciseVideo(button){
+  const media=button.closest(".exercise-media"),name=media.dataset.exercise,previous=S.exerciseVideos[name];
+  delete S.exerciseVideos[name];
+  if(!save()){
+    S.exerciseVideos[name]=previous;
+    media.querySelector("[data-media-error]").textContent="Le lien n’a pas pu être supprimé de cet appareil. Réessayez.";
+    return;
+  }
+  refreshExerciseMedia(media);toast("Lien YouTube supprimé");
+}
+
+/* Native modal: reuses the existing Guide / History / Record renderers without
+   navigating or rerendering the active session. Its clock and rest deadline keep running. */
+function openRunExercise(index,trigger){
+  const exercise=S.cur&&S.cur.ex[index];if(exercise)openExerciseSheet(exercise.n,trigger);
+}
+function openLibraryExercise(index,trigger){
+  const name=getAllEx()[index];if(name)openExerciseSheet(name,trigger);
+}
+function openExerciseSheet(name,trigger=document.activeElement){
+  if(document.querySelector("#exercise-sheet"))return;
+  const scroll={x:scrollX,y:scrollY},bodyStyle={};
+  ["position","top","left","width","overflow"].forEach(k=>bodyStyle[k]=document.body.style[k]);
+  const dialog=document.createElement("dialog");dialog.id="exercise-sheet";dialog.className="exercise-sheet";
+  dialog.setAttribute("aria-labelledby","exercise-sheet-title");
+  dialog.innerHTML=`<header class="exercise-sheet-header"><h2 id="exercise-sheet-title">${esc(name)}</h2><button type="button" class="btn g" data-close-sheet aria-label="Fermer la fiche" autofocus>${IC.close}<span>Fermer</span></button></header>
+    <div class="exercise-sheet-body">${exerciseMediaHtml(name)}
+      <div class="exd-tabs" role="tablist" aria-label="Fiche exercice">${["Guide","History","Record"].map((t,i)=>`<button type="button" role="tab" id="sheet-tab-${t}" data-sheet-tab="${t}" aria-selected="${i===0}" aria-controls="sheet-content" tabindex="${i===0?0:-1}" class="exd-tab ${i===0?"on":""}">${t}</button>`).join("")}</div>
+      <div id="sheet-content" role="tabpanel" tabindex="0" aria-labelledby="sheet-tab-Guide">${exdetGuideHtml(name,null)}</div>
+    </div>`;
+  document.body.append(dialog);
+  const selectTab=button=>{
+    const selected=button.dataset.sheetTab;
+    dialog.querySelectorAll("[data-sheet-tab]").forEach(b=>{
+      const on=b===button;b.classList.toggle("on",on);b.setAttribute("aria-selected",String(on));b.tabIndex=on?0:-1;
+    });
+    const content=dialog.querySelector("#sheet-content");content.setAttribute("aria-labelledby",button.id);
+    content.innerHTML=selected==="Guide"?exdetGuideHtml(name,null):selected==="Record"?exdetRecordHtml(name):exdetHistoryHtml(name,null);
+  };
+  dialog.querySelectorAll("[data-sheet-tab]").forEach(button=>{
+    button.addEventListener("click",()=>selectTab(button));
+    button.addEventListener("keydown",event=>{
+      if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
+      event.preventDefault();const buttons=[...dialog.querySelectorAll("[data-sheet-tab]")],i=buttons.indexOf(button);
+      const next=event.key==="Home"?0:event.key==="End"?2:(i+(event.key==="ArrowRight"?1:2))%3;
+      selectTab(buttons[next]);buttons[next].focus();
+    });
+  });
+  dialog.querySelector("[data-close-sheet]").addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("close",()=>{
+    dialog.querySelectorAll("iframe").forEach(frame=>frame.remove());
+    dialog.querySelectorAll("video,audio").forEach(media=>media.pause());
+    dialog.remove();Object.assign(document.body.style,bodyStyle);
+    const target=trigger?.isConnected?trigger:trigger?.id?document.getElementById(trigger.id):null;
+    target?.focus({preventScroll:true});scrollTo(scroll.x,scroll.y);
+  },{once:true});
+  Object.assign(document.body.style,{position:"fixed",top:`-${scroll.y}px`,left:`-${scroll.x}px`,width:"100%",overflow:"hidden"});
+  dialog.showModal();dialog.querySelector("[data-close-sheet]").focus({preventScroll:true});
+}
+
 render();lph();
 </script></body></html>
