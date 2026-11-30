@@ -58,7 +58,7 @@ Ordre approximatif du fichier :
 - `P` : programmes. `ap` : id du programme actif. Un programme a `days` (jours → `ex` exercices → `sets` {min, max, rpe…}), `wk` (nb de semaines), `org` (`Semaines répétées`, `Progression par bloc`, `Semaines personnalisées`, `Cycle A / B`), `wks` (semaines personnalisées), `single` (séance unique), `st` (`Brouillon`/`Actif`/`Archivé`). Supersets via `e.ss` (id de groupe).
 - `cur` : séance en cours (null sinon). `sess` : historique des séances terminées (`fin()` les enregistre).
 - `pr` (clé `cycle|exercice|reps`) et `prh` : records et leur historique.
-- `bw` : pesées `{d, v}`. `roads` : roadmaps de progression. `cust` : exercices personnalisés.
+- `bw` : pesées `{d, v}`. `bands` : élastiques `{id, n, c, kg}` (défaut `BAND_DEF`) ; une série d'exercice à élastique (`isBand`) porte `b` (id), en séance comme dans `sess`. `roads` : roadmaps de progression. `cust` : exercices personnalisés.
 - Réglages : `th` (thème), `lang`, `unit` (`kg`/`lb`), `rest` (repos par défaut), `rmax`, `ui` (dernier écran restauré au lancement).
 
 **Toute modification de la forme de `S`** doit être rétrocompatible : ajouter une valeur par défaut dans `init()` et/ou une étape dans `mig()` (ou un `rdMigN` pour les roadmaps, avec un drapeau `S.rdMigN` pour ne l'exécuter qu'une fois). Ne jamais casser les données existantes de l'utilisateur.
