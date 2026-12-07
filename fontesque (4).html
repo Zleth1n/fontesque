@@ -306,6 +306,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:cente
 .po-day-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;color:var(--t);padding:11px 13px;cursor:pointer;text-align:left}
 .po-day-hdr:hover,.po-day-hdr:focus-visible{background:var(--pl);outline:none}
 .po-day-body{border-top:1px solid var(--b);padding:10px 12px;background:var(--c)}
+.pdl{display:flex;flex-direction:column;gap:14px;margin:4px 0 14px}.pdl-i{display:flex;gap:14px;align-items:flex-start}.pdl-n{color:#f08a24;font-weight:700;font-size:15px;min-width:14px;line-height:1.35}.pdl-b{flex:1;min-width:0}.pdl-t{color:var(--p);font-weight:700;font-size:15px;line-height:1.35;word-break:break-word}.pdl-g{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:6px;font-size:14px;font-weight:500}.pdl-x{font-size:12px;margin-top:3px}
 .st-pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .st-todo{background:var(--c);color:var(--m);border:1px solid var(--b)}
 .st-run{background:rgba(245,158,11,.18);color:var(--wn);border:1px solid var(--wn)}
@@ -1939,30 +1940,23 @@ poV=()=>{
               </button>${!item.isRest&&exCount?`<button type="button" class="po-mus" onclick="poDayMus=[${w},${dIdx}];render()" aria-label="Muscles sollicités : ${esc(dayTitle)}" title="Muscles de la séance">${IC.muscle}</button>`:""}<button type="button" class="po-chv" onclick="togPoDay(${w},${dIdx})" aria-label="${dOpen?"Masquer":"Afficher"} les exercices" aria-expanded="${dOpen}">${dOpen?IC.up:IC.down}</button></div>
               ${dOpen?`<div class="po-day-body">
                 ${item.isRest?`<p class="m" style="margin:0">Journée de repos configurée. Aucun exercice prévu.</p>`:`
-                  ${exCount?`<table class="tt" style="margin-bottom:10px">
-                    <thead>
-                      <tr><th># · Exercice</th><th>Séries</th><th>Objectif</th></tr>
-                    </thead>
-                    <tbody>
+                  ${exCount?`<div class="pdl">
                       ${(d.ex||[]).map((e,j)=>{
                         syncExSummary(e);
                         const ssInfo=e.ss&&ssMeta[e.ss]?ssMeta[e.ss]:null;
-                        const restTxt=e.rs!=null?`${e.rs} s`:"";
-                        return`<tr>
-                          <td>
-                            <b>${j+1}. ${esc(e.n)}</b>${(k=>k?`<div class="po-lk">${IC_LOCK}<span>Bloqué : valide « ${esc(k.q.n)} » (${esc(k.r.n)}) d’abord</span></div>`:"")(rdLockFor(e.n))}
-                            ${ssInfo?`<span class="pd-ss-badge" style="padding:1px 6px;font-size:10px;margin-left:4px">${esc(ssInfo.label)}</span>`:""}
-                            ${e.inst?`<div class="m" style="font-size:11.5px">Note : ${esc(e.inst)}</div>`:""}
-                          </td>
-                          <td><b>${e.sets.length}</b></td>
-                          <td style="text-align:right">
-                            <div>${esc(tgt(e))}</div>
-                            ${restTxt?`<div class="m" style="font-size:11.5px">Repos : ${esc(restTxt)}</div>`:""}
-                          </td>
-                        </tr>`;
+                        const tp=tgt(e).split(" · "),ns=e.sets.length;
+                        return`<div class="pdl-i">
+                          <span class="pdl-n">${j+1}</span>
+                          <div class="pdl-b">
+                            <div class="pdl-t">${esc(e.n)}${ssInfo?`<span class="pd-ss-badge" style="padding:1px 6px;font-size:10px;margin-left:6px;vertical-align:2px">${esc(ssInfo.label)}</span>`:""}</div>
+                            ${(k=>k?`<div class="po-lk">${IC_LOCK}<span>Bloqué : valide « ${esc(k.q.n)} » (${esc(k.r.n)}) d’abord</span></div>`:"")(rdLockFor(e.n))}
+                            <div class="pdl-g"><span>${ns} ${ns>1?"séries":"série"}</span><span>${esc(tp[0]||"")}</span><span>${esc(tp.slice(1).join(" · "))}</span></div>
+                            ${e.rs!=null?`<div class="m pdl-x">Repos : ${esc(e.rs+" s")}</div>`:""}
+                            ${e.inst?`<div class="m pdl-x">Note : ${esc(e.inst)}</div>`:""}
+                          </div>
+                        </div>`;
                       }).join("")}
-                    </tbody>
-                  </table>`:`<p class="m" style="margin:0 0 10px">Aucun exercice programmé dans cette journée.</p>`}
+                  </div>`:`<p class="m" style="margin:0 0 10px">Aucun exercice programmé dans cette journée.</p>`}
                   ${item.sess&&Array.isArray(item.sess.sets)&&item.sess.sets.length?`<div class="card" style="background:var(--bg);margin:0 0 10px;padding:10px 12px">
                     <div class="row sp" style="margin-bottom:4px"><b style="font-size:12.5px;color:var(--ok)">Performances enregistrées (${fd(item.sess.d)})</b><span class="m">Cycle ${esc(item.sess.c||p.c||"A")}</span></div>
                     <div class="m" style="font-size:12px;color:var(--t);line-height:1.45">${item.sess.sets.map(st=>`${esc(st.ex)} : <b>${esc(st.w)} kg × ${esc(st.r)}</b>`).join(" · ")}</div>
