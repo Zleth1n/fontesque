@@ -25,6 +25,27 @@ L'app est aussi publiée comme artefact claude.ai : **Fontesque (test)** — htt
 - Méthode : lire l'artefact (`Artifact` action `read`, avec `path: "index.html"` pour récupérer la copie locale), appliquer **les mêmes modifications** à cette copie, puis republier avec `url`. Ne pas republier directement `fontesque (4).html` : la version de l'artefact a une ligne d'enveloppe en tête et le titre `Fontesque (test)`, à conserver.
 - Capacités déclarées : `sample` (utilisé par l'écran Coach via `claude.use("sample")`). Omettre `capabilities` lors d'un republish pour les conserver.
 
+## Revue critique par Gemini et Codex (après chaque modification)
+
+**Après chaque modification de `fontesque (4).html`**, faire relire le changement par **Gemini** (via la CLI d'Antigravity, `agy`) et **Codex** (CLI `codex`), sans attendre qu'on le demande. Leur rôle est **critique** : proposer d'autres façons de faire, repérer les bugs, simplifications et cas oubliés — pas valider.
+
+Règles pour les relecteurs :
+- Ils ne regardent **que `fontesque (4).html`** : le diff du changement, plus le code autour si besoin. Ils ne lisent **pas** `CLAUDE.md`, ni `apercu-iphone.html`, ni `index.html`, ni les autres fichiers.
+- Lecture seule : ils ne modifient jamais le code.
+- Ils reçoivent dans la demande ce bref contexte (à la place de `CLAUDE.md`) : app mobile iPhone (PWA) en un seul fichier HTML sans build ni framework, code compact volontaire ; UI en français avec traduction anglaise (`I18N_EN`/`I18N_RX`) ; données utilisateur dans `localStorage` qui ne doivent jamais casser (migrations dans `mig()`). Ne pas proposer React, un build ou un découpage en fichiers.
+
+Procédure :
+1. Écrire dans le scratchpad un fichier de demande : le bref contexte + la consigne critique (« propose d'autres approches, signale bugs, cas limites, simplifications ; classe par importance ; réponds en français ») + le diff (`git diff -- "fontesque (4).html"`, ou le diff du commit si déjà commité).
+2. Lancer les deux **en parallèle**, en lecture seule, depuis le dossier du projet :
+   - `codex exec -s read-only --skip-git-repo-check -o <rapport-codex.md> - < <demande.txt>`
+   - `"$USERPROFILE/.gemini/bin/agy.exe" --mode plan --print-timeout 600s --add-dir <scratchpad> --add-dir "C:/Users/eth3c/fontesque" -p="Lis le fichier <demande.txt> et suis exactement ses consignes. Ne modifie aucun fichier. N'exécute jamais de commande terminal : utilise uniquement tes outils intégrés de lecture et de recherche de fichiers." > <rapport-gemini.md>` (`--mode plan` = lecture seule ; garder `-p=` collé à sa valeur et en dernier). En mode non interactif, `agy` refuse toute commande terminal (les règles `permissions.allow` ne s'appliquent pas) : d'où la consigne de n'utiliser que ses outils de fichiers.
+   - Dans la demande, donner le **chemin absolu** `C:/Users/eth3c/fontesque/fontesque (4).html` (sinon `agy` cherche dans le scratchpad).
+3. Lire les deux rapports et en faire **un résumé à l'utilisateur** : chaque suggestion, avec mon avis (bonne idée ou non, et pourquoi).
+4. **L'utilisateur décide** de ce qui est appliqué : ne rien appliquer automatiquement.
+5. Ensuite seulement, mettre à jour l'artefact (et GitHub si demandé).
+
+Si un outil échoue (non connecté, quota), le dire dans le résumé et continuer avec l'autre. Les deux réutilisent les connexions des applications bureau (Codex : compte ChatGPT ; `agy` : compte Antigravity). En cas de déconnexion : `codex login`, ou lancer `agy` dans un terminal. La CLI `gemini` (npm) ne marche plus avec un compte Google personnel : ne pas l'utiliser.
+
 ## Lancer / vérifier
 
 - Prévisualisation : `preview_start` avec le nom `apercu-iphone`, puis ouvrir `http://127.0.0.1:8766/apercu-iphone.html` (cadre iPhone) ou `http://127.0.0.1:8766/fontesque%20(4).html` (app seule).
