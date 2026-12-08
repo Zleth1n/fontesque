@@ -45,7 +45,7 @@ Le code est **minifié à la main** : beaucoup de lignes font plusieurs milliers
 Ordre approximatif du fichier :
 
 1. `<head>` + `<style>` — tout le CSS. Variables de thème : `--bg`, `--c` (carte), `--b` (bordure), `--t` (texte), `--m` (texte atténué), `--p` (violet principal), `--ok`, `--wn`. Thème via `data-theme` sur `<html>`.
-2. Squelette DOM : `#t` (toast), `#undo` (annuler), `#app` (vue courante), `#rest` / `#mini` (minuteur de repos), `#n` (barre d'onglets).
+2. Squelette DOM : `#t` (toast), `#undo` (annuler), `#app` (vue courante), `#mini` (minuteur de repos), `#n` (barre d'onglets).
 3. `<script>` :
    - **Constantes & données** : `K3` (clé de stockage), `IC` (icônes SVG), `LIB`, `EXM` (métadonnées d'exercices : muscle principal `m1`, secondaires `m2`, équipement `eq`), `EX_GUIDE` (descriptions/étapes), `CAT`, `MUS_GRID`, `ME_MUSCLES` (carte musculaire SVG), roadmaps `RM`/`RH`/`RF`/`RDR`.
    - **État** : objet global `S`, créé par `init()` puis passé par `mig()` (migrations) au chargement. `save()` sérialise `S` dans `localStorage["fontesque-v3"]` (avec reprise de `fontesque-v2`/`v1`). Les photos sont dans IndexedDB (`fontesque-photos`).
@@ -55,7 +55,7 @@ Ordre approximatif du fichier :
 
 ### Modèle de données (clés principales de `S`)
 
-- `P` : programmes. `ap` : id du programme actif. Un programme a `days` (jours → `ex` exercices → `sets` {min, max, rpe…}), `wk` (nb de semaines), `org` (`Semaines répétées`, `Progression par bloc`, `Semaines personnalisées`, `Cycle A / B`), `wks` (semaines personnalisées), `single` (séance unique), `st` (`Brouillon`/`Actif`/`Archivé`). Supersets via `e.ss` (id de groupe).
+- `P` : programmes. Plusieurs programmes peuvent être `Actif` en même temps ; un programme est « lancé » (`lc`, posé par `startProgWorkout`) à sa première séance et n'apparaît dans l'onglet Séances (carrousel `.pgc` avec un point par programme) qu'à partir de là. `lcProgs()` les liste ; `ap` : id du programme lancé affiché (`ap()` renvoie celui-ci ou le premier lancé). Un programme a `days` (jours → `ex` exercices → `sets` {min, max, rpe…}), `wk` (nb de semaines), `org` (`Semaines répétées`, `Progression par bloc`, `Semaines personnalisées`, `Cycle A / B`), `wks` (semaines personnalisées), `single` (séance unique), `st` (`Brouillon`/`Actif`/`Archivé`). Supersets via `e.ss` (id de groupe).
 - `cur` : séance en cours (null sinon). `sess` : historique des séances terminées (`fin()` les enregistre).
 - `pr` (clé `cycle|exercice|reps`) et `prh` : records et leur historique.
 - `bw` : pesées `{d, v}`. `bands` : élastiques `{id, n, c, kg}` (défaut `BAND_DEF`) ; une série d'exercice à élastique (`isBand`) porte `b` : ids séparés par `+` pour combiner plusieurs élastiques (ex. `"b+b"` = 2 bleus, total via `bandKg`), en séance comme dans `sess`. `roads` : roadmaps de progression. `cust` : exercices personnalisés.
