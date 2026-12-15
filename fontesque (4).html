@@ -171,7 +171,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:cente
 .exd-top h1{margin:0;font-size:19px;font-weight:700;text-align:center;line-height:1.25;word-break:break-word}
 .exd-demo{background:var(--c);border:1.5px solid var(--b);border-radius:18px;min-height:185px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .exd-demo svg.demo-svg{width:100%;max-width:240px;height:125px}
-.exd-demo-lbl{font-size:13px;font-weight:700;color:var(--m);margin-top:6px}.exd-demo.exd-yt{padding:10px 10px 12px}.yt-fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.yt-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt-ln{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;font-size:13px;font-weight:600;color:var(--p);text-decoration:none}
+.exd-demo.exd-vd{padding:0;min-height:0;background:#000}.exd-vd video{display:block;width:100%;height:auto;aspect-ratio:928/432;object-fit:cover}.exd-demo-lbl{font-size:13px;font-weight:700;color:var(--m);margin-top:6px}.exd-demo.exd-yt{padding:10px 10px 12px}.yt-fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.yt-fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt-ln{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;font-size:13px;font-weight:600;color:var(--p);text-decoration:none}
 .exd-tabs{display:flex;border-bottom:1.5px solid var(--b);margin-bottom:14px;gap:4px}
 .exd-tab{flex:1;background:none;border:0;border-bottom:2.5px solid transparent;color:var(--m);font-size:14.5px;font-weight:700;padding:10px 6px;cursor:pointer;transition:color .15s,border-color .15s;margin-bottom:-1.5px}
 .exd-tab:hover,.exd-tab:focus-visible{color:var(--t);outline:none}
@@ -1266,9 +1266,10 @@ exdetChartsHtml=exName=>{const ss=(S.sess||[]).filter(x=>Array.isArray(x.sets)),
   const U=unitL(),orm=ormPts(exName,"all"),tw=srt(top),vl=srt(vol).filter(x=>x[1]>0);
   if(!tw.length)return`<div class="card m" style="text-align:center;padding:24px 14px">Pas encore de données pour <b style="color:var(--t)">${esc(exName)}</b>.<br><span style="font-size:12px">Les graphiques apparaîtront après ta première séance validée avec cet exercice.</span></div>`;
   return`<div class="card exc-card"><h2>1RM estimé</h2>${lineChart(orm,U,"all")}</div><div class="card exc-card"><h2>Charge max par séance</h2>${lineChart(tw,U,"all")}</div>${vl.length?`<div class="card exc-card"><h2>Volume par séance (${U} × reps)</h2>${lineChart(vl,U,"all",{zero:1})}</div>`:""}`},
-exdetBody=(exName,progEx)=>{const g=EX_GUIDE[exName]||{},m=getExMeta(exName);if(!EXD_T.some(t=>t[0]===exDetTab))exDetTab="History";
-  return`<div class="exd-demo">
-    ${g.svg?`${g.svg}<div class="exd-demo-lbl">Demo · ${esc(m.m1?musLabel(m.m1):exName)}</div>`:`<div style="color:var(--p);margin-bottom:6px">${IC.db}</div><div style="font-weight:700;font-size:15px;color:var(--t)">Demo</div><div class="m" style="margin-top:2px">Aucune démonstration visuelle disponible pour cet exercice</div>`}
+EX_VID={"Squat":"animations/squat.mp4"},
+exdetBody=(exName,progEx)=>{const g=EX_GUIDE[exName]||{},m=getExMeta(exName),vd=EX_VID[exName];if(!EXD_T.some(t=>t[0]===exDetTab))exDetTab="History";
+  return`<div class="exd-demo${vd?" exd-vd":""}">
+    ${vd?`<video src="${vd}" autoplay loop muted playsinline preload="auto" aria-label="Démonstration : ${esc(exName)}"></video>`:g.svg?`${g.svg}<div class="exd-demo-lbl">Demo · ${esc(m.m1?musLabel(m.m1):exName)}</div>`:`<div style="color:var(--p);margin-bottom:6px">${IC.db}</div><div style="font-weight:700;font-size:15px;color:var(--t)">Demo</div><div class="m" style="margin-top:2px">Aucune démonstration visuelle disponible pour cet exercice</div>`}
   </div>${(y=>y?`<a class="btn g w exd-yt" href="${esc(y)}" target="_blank" rel="noopener noreferrer">▶ Voir la vidéo YouTube</a>`:"")(safeYt((S.exm&&S.exm[exName]||{}).yt))}
   <div class="exd-tabs" role="tablist">
     ${EXD_T.map(([k,l])=>`<button type="button" role="tab" aria-selected="${exDetTab===k?'true':'false'}" class="exd-tab ${exDetTab===k?"on":""}" onclick="setExDetTab('${k}')">${l}</button>`).join("")}
